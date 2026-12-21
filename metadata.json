@@ -1,0 +1,6 @@
+{
+  "name": "SEGA CREATE LAB",
+  "description": "獨立教育性質的角色與遊戲共創平台：透過社群投票決定原創角色特徵、即時預覽原型變化、檢視投票數據儀表板，並運用 AI 生成完整角色設定與遊戲企劃。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

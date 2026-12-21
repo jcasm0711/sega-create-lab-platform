@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans TC", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-ink: #0b192c;
+  --color-ink-muted: #4b5d73;
+  --color-line: #d4dce7;
+  --color-cobalt: #0055d4;
+  --color-cobalt-dark: #003e9e;
+  --color-gold: #d99000;
+  --color-emerald: #0f7653;
+  --color-crimson: #be123c;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, select, input, textarea {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.arcade-shadow {
+  box-shadow: 3px 3px 0px #0b192c;
+}
+
+.arcade-shadow-sm {
+  box-shadow: 2px 2px 0px #0b192c;
+}
+
+.arcade-shadow-cobalt {
+  box-shadow: 3px 3px 0px #003e9e;
+}
+
+.pixel-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 85, 212, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 85, 212, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.pixel-corner-frame {
+  position: relative;
+}
+
+.pixel-corner-frame::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #0055d4;
+  border-right: 2px solid #0055d4;
+  pointer-events: none;
+}
+
+.pixel-corner-frame::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: -1px;
+  width: 8px;
+  height: 8px;
+  border-bottom: 2px solid #0055d4;
+  border-left: 2px solid #0055d4;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 3.6s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+.animate-ability-ring {
+  animation: pulseRing 2.2s ease-out infinite;
+}
